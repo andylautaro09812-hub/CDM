@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Banner Canal TV Pro</title>
+
+<style>
+html, body{
+    margin:0;
+    padding:0;
+    background: transparent;
+    overflow:hidden;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* COLOR CELESTE */
+:root{
+    --color-principal: #00b7eb;
+    --color-secundario: #0f1c24;
+    --color-texto: #ffffff;
+    --altura-banner: 100px;
+}
+
+.banner{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: var(--altura-banner);
+    display: flex;
+    align-items: center;
+    transform: translateY(100%);
+    transition: transform 0.4s ease-in-out;
+}
+
+.banner.activo{
+    transform: translateY(0);
+}
+
+.en-vivo{
+    background: red;
+    color: white;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.canal{
+    background: var(--color-principal);
+    color: var(--color-texto);
+    padding: 12px 30px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.titular{
+    flex:1;
+    background: var(--color-secundario);
+    color: var(--color-texto);
+    padding-left:25px;
+    font-size:22px;
+}
+
+.info{
+    background: var(--color-principal);
+    color: white;
+    padding: 12px 25px;
+    text-align:center;
+}
+
+.hora{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.temp{
+    font-size:18px;
+}
+
+/* PANEL EDICIÓN */
+.panel{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    border-radius: 10px;
+    display: none;
+    color: white;
+}
+
+.panel input{
+    width: 250px;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.panel button{
+    padding: 8px 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="banner" id="banner">
+
+    <div class="en-vivo">EN VIVO</div>
+
+    <div class="canal">CANAL TV HD</div>
+
+    <div class="titular" id="titular">
+        EDITAR BANNER DESDE PANEL
+    </div>
+
+    <div class="info">
+        <div class="hora" id="hora"></div>
+        <div class="temp" id="temp">18°C</div>
+    </div>
+
+</div>
+
+<div class="panel" id="panel">
+    <div>Editar Titular:</div>
+    <input type="text" id="inputTitular" placeholder="Escribir nuevo texto">
+    <br>
+    <div>Editar Temperatura:</div>
+    <input type="text" id="inputTemp" placeholder="Ej: 22°C">
+    <br>
+    <button onclick="aplicarCambios()">Aplicar</button>
+</div>
+
+<script>
+
+function actualizarHora(){
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString('es-UY',{
+        hour:'2-digit',
+        minute:'2-digit'
+    });
+    document.getElementById("hora").textContent = hora;
+}
+setInterval(actualizarHora,1000);
+actualizarHora();
+
+document.addEventListener("keydown", function(event){
+
+    if(event.key === "4"){
+        document.getElementById("banner").classList.toggle("activo");
+    }
+
+    if(event.key === "8"){
+        const panel = document.getElementById("panel");
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
+    }
+
+});
+
+function aplicarCambios(){
+    const nuevoTexto = document.getElementById("inputTitular").value;
+    const nuevaTemp = document.getElementById("inputTemp").value;
+
+    if(nuevoTexto !== ""){
+        document.getElementById("titular").textContent = nuevoTexto;
+    }
+
+    if(nuevaTemp !== ""){
+        document.getElementById("temp").textContent = nuevaTemp;
+    }
+}
+</script>
+
+</body>
+</html>
